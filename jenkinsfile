@@ -10,8 +10,8 @@ pipeline {
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
-        TF_access_key=credentials('user-17accesskey')
-        TF_secret_key=credentials('user-17secretkey')
+        TF_VAR_access_key=credentials('user-17accesskey')
+        TF_VAR_secret_key=credentials('user-17secretkey')
     }
     parameters{
         string (name:'TARGET',defaultValue:'dev',description:'Environment Value')
