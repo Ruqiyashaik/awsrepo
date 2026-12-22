@@ -54,19 +54,15 @@ pipeline {
                 }
             }
         }
-        stage('terraform init'){
+        stage('plan'){
             steps{
-                dir('terraform'){
-                    sh 'terraform init -input=false'
-                }
+                sh '''
+                cd awsrepo/awsrepo
+                terraform init
+                terraform plan
+                '''
             }
         }
-        stage('terraform plan'){
-            steps{
-                dir('terraform'){
-                    sh 'terraform plan -input=false'
-                }
-            }
-        }
+        
     }
 }
