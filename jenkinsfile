@@ -6,6 +6,7 @@ pipeline {
     tools{
         jdk 'jdk27'
     }
+
     environment {
         APP_NAME = 'sre-lab'
         greetings = 'Building.. ${env.JOB_NAME}'
@@ -50,6 +51,20 @@ pipeline {
             steps {
                 script {
                     echo "${greetings}, build number ${env.BUILD_NUMBER}"
+                }
+            }
+        }
+        stage('terraform init'){
+            steps{
+                dir('terraform'){
+                    sh 'terraform init -input=false'
+                }
+            }
+        }
+        stage('terraform plan'){
+            steps{
+                dir('terraform'){
+                    sh 'terraform plan -input=false'
                 }
             }
         }
