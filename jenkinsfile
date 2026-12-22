@@ -61,6 +61,7 @@ pipeline {
                 sh '''
                 aws sts get-caller-identity
                 terraform init
+                rm -f terraform-windows-key.pem
                 terraform plan
                 terraform apply -input=false -auto-approve
                 '''
