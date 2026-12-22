@@ -57,7 +57,7 @@ pipeline {
         stage('plan'){
             steps{
                 sh '''
-                cd awsrepo/awsrepo
+                cd awsrepo
                 terraform init
                 terraform plan
                 '''
