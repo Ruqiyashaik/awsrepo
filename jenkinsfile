@@ -1,7 +1,7 @@
 pipeline {
     agent 
     {
-        label 'agent-shared-1'
+        label 'agent-shared-5'
     }
     tools{
         jdk 'jdk27'
