@@ -62,17 +62,17 @@ pipeline {
                 sh 'docker images | grep app'
             }
         }
-        stage('plan'){
-            steps{
-                sh '''
-                aws sts get-caller-identity
-                terraform init
-                rm -f terraform-windows-key.pem
-                terraform plan
-                terraform apply -input=false -auto-approve
-                '''
-            }
-        }
+        // stage('plan'){
+        //     steps{
+        //         sh '''
+        //         aws sts get-caller-identity
+        //         terraform init
+        //         rm -f terraform-windows-key.pem
+        //         terraform plan
+        //         terraform apply -input=false -auto-approve
+        //         '''
+        //     }
+        // }
         
         
     }
