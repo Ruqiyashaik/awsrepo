@@ -70,6 +70,15 @@ pipeline {
                 }
             }
         }
+        stage('Deploy Pod') {
+            steps {
+                sh "sed -i 's|ruqiya30/app:IMAGE_TAG|ruqiya30/app:${BUILD_NUMBER}|' pod.yaml"
+                sh 'kubectl delete pod ruqiya-app-pod --ignore-not-found'
+                sh 'kubectl apply -f pod.yaml'
+                sh 'kubectl get pods'
+            }
+        }
+
         // stage('plan'){
         //     steps{
         //         sh '''
